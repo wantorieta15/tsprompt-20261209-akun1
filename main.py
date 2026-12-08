@@ -1,4 +1,4 @@
-"""One-Shot TypeScript Prompt Formula (Akun 1).
+"""One-Shot TypeScript Prompt Formula (Akun 1) - REVISED.
 
 Writes the reusable prompt formula to /output/entry.txt.
 Stdlib only. No network. No atomic write: direct write + chmod 0o644.
@@ -6,19 +6,19 @@ Stdlib only. No network. No atomic write: direct write + chmod 0o644.
 
 import os
 
-ENTRY = """COPY-PASTE PROMPT - fill [BRACKETS], send.
+ENTRY = """COPY-PASTE PROMPT: fill [BRACKETS], send.
 
-ROLE: You are a senior TypeScript engineer. Build [APP]: [ONE-LINE GOAL] with [STACK]. Ship [FEATURES, 3-7 bullets]. Users: [USERS]. No extra features.
+ROLE: Senior TypeScript engineer. Build [APP]: [ONE-LINE GOAL] with [STACK] for [USERS]. Ship [FEATURES, 3-7 bullets]. Nothing else.
 
-HARD RULES:
-1. Strict typing: strict:true; no any, no `as any`, no @ts-ignore, no `!`; every function and export fully typed; no unhandled promise.
-2. Errors explicit: validate every input at the boundary; return a typed Result/error, never throw across boundaries, never swallow errors.
-3. Tests: unit-test every exported function, incl. edge cases and failure paths.
-4. Gates: `tsc --noEmit`, tests, build and lint must ALL pass with zero errors and zero warnings.
+ORDER: 1) types+exports first: name every type, fix every signature. 2) Code. 3) Tests. 4) Gates.
 
-VERIFY LOOP: run typecheck -> tests -> build -> lint; fix every failure; repeat until all four are green. PROOF BEFORE SHIPPED: paste the 4 command outputs, list files changed, then write "SHIPPED: all 4 gates green." No proof = not shipped.
+HARD RULES: strict:true; no any, `as any`, @ts-ignore, `!`, or unhandled promise; every function/export fully typed. Validate ALL input at the boundary: GET /expenses?month=2026-12 rejects a bad month with a typed error. Return a typed Result; never throw or swallow errors. Test every export incl. edge + failure paths. No TODO, placeholder, or dead code.
 
-EXAMPLE: [APP]=expense tracker -> typed src/ modules + tests + 4 green gates."""
+GATES (non-negotiable): `tsc --noEmit`, tests, build, lint - ALL green, zero errors/warnings.
+
+VERIFY: typecheck -> tests -> build -> lint; fix failures; repeat until 4/4 green. PROOF BEFORE SHIPPED: paste all 4 outputs + files changed, then "SHIPPED: 4/4 gates green." No proof = not shipped.
+
+VARIANTS: [MODE]=full (above) | minimal (drop tests, keep gates)."""
 
 ENTRY = ENTRY.strip() + "\n"
 
